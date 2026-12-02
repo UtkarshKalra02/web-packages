@@ -77,7 +77,8 @@ h1 .wm{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom
 h1 .w{display:inline-block}
 .sub{font-size:19px;color:var(--muted);max-width:50ch;margin:0 0 32px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--teal);font-family:var(--body);cursor:pointer;transition:box-shadow .2s ease,background-color .2s ease}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--teal);font-family:var(--body);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+.btn:hover{transform:translateY(-2px)}
 .btn.solid:hover{box-shadow:0 12px 28px -12px rgba(11,59,60,.7)}
 .btn.solid{background:var(--teal);color:var(--on-teal)}
 .btn.ghost{background:transparent;color:var(--ink)}
@@ -647,17 +648,8 @@ footer{padding-bottom:48px;color:var(--muted);font-size:14px;display:flex;justif
       rt=setTimeout(function(){var R=geo(); g.set(pivot,{x:R.ox,y:R.oy}); if(tl.time()>2.1) g.set(pivot,{rotation:R.angle});},150);
     });
 
-    /* ---------- magnetic buttons ---------- */
+    /* ---------- spotlight that follows the pointer on package cards ---------- */
     if(fine){
-      $$('.btn,.pill,.pbtn').forEach(function(b){
-        var xT=g.quickTo(b,'x',{duration:.5,ease:'power3'}), yT=g.quickTo(b,'y',{duration:.5,ease:'power3'});
-        b.addEventListener('pointermove',function(e){
-          var r=b.getBoundingClientRect();
-          xT((e.clientX-r.left-r.width/2)*.28); yT((e.clientY-r.top-r.height/2)*.4);
-        });
-        b.addEventListener('pointerleave',function(){xT(0);yT(0)});
-      });
-      /* spotlight that follows the pointer on package cards */
       $$('.plan').forEach(function(p){
         p.addEventListener('pointermove',function(e){
           var r=p.getBoundingClientRect();
