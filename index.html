@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#0b3b3c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3CclipPath id='c'%3E%3Crect width='40' height='40' rx='11'/%3E%3C/clipPath%3E%3Crect width='40' height='40' rx='11' fill='%230b3b3c'/%3E%3Cpath clip-path='url(%23c)' d='M13 20 42 9v22z' fill='%23f4a622' opacity='.5'/%3E%3Ccircle cx='13' cy='20' r='5' fill='%23f4a622'/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Beacon Web Studio","description":"Search-optimised websites for businesses","url":"https://utkarshkalra02.github.io/web-packages/","telephone":"+91-98919-58552","founder":{"@type":"Person","name":"Utkarsh"},"address":{"@type":"PostalAddress","addressLocality":"New Delhi","addressCountry":"IN"},"areaServed":"IN"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does a website take?", "acceptedAnswer": {"@type": "Answer", "text": "Starter takes 14 days, Growth 21 days and Premium 30 days. The clock starts once I have your logo, photographs and business details."}}, {"@type": "Question", "name": "Do you guarantee a first page ranking on Google?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rankings depend on your competition and on Google itself, so anyone who promises a position is guessing. What you get is the work rankings depend on: keyword research, on page SEO, a fast site, local listings and a complete Google Business Profile."}}, {"@type": "Question", "name": "How do payments work?", "acceptedAnswer": {"@type": "Answer", "text": "50% to start and 50% before the website goes live. Prices are quoted before applicable taxes."}}, {"@type": "Question", "name": "Are the domain and hosting included?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for the first year. From the second year they renew at actual cost."}}, {"@type": "Question", "name": "What happens after launch?", "acceptedAnswer": {"@type": "Answer", "text": "Every package includes free support: 1 month on Starter, 3 months on Growth and 6 months on Premium. After that you can add Maintenance at ₹2,500 a month or SEO Growth at ₹10,000 a month."}}, {"@type": "Question", "name": "Do you handle social media or paid ads?", "acceptedAnswer": {"@type": "Answer", "text": "No. Beacon builds websites and Google search visibility. Social media management and paid advertising are not part of these packages."}}, {"@type": "Question", "name": "What do I need to send you?", "acceptedAnswer": {"@type": "Answer", "text": "Your logo, photographs and business details such as services, address and timings. Copywriting beyond the pages in your package is quoted separately."}}]}</script>
 <script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-anim');setTimeout(function(){document.documentElement.classList.remove('js-anim')},3000)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,6 +38,11 @@ body{margin:0;overflow-x:clip;background:var(--paper);color:var(--ink);font-fami
 .wrap{max-width:1140px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+p,li,dd{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+.skip{position:absolute;left:16px;top:-60px;z-index:70;background:var(--teal);color:var(--on-teal);padding:12px 16px;border-radius:12px;font-weight:600;text-decoration:none;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.skip:focus{transform:translateY(76px)}
+.ic{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.2em}
 
 /* smooth scroll (Lenis) */
 html.lenis,html.lenis body{height:auto}
@@ -60,6 +66,8 @@ html.lenis,html.lenis body{height:auto}
 .bar nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
 .bar nav a{text-decoration:none;color:var(--muted)}
 .bar nav a:hover{color:var(--ink)}
+.bar nav a{transition:color .25s cubic-bezier(.22,1,.36,1)}
+.bar nav a.active:not(.pill){color:var(--ink);text-decoration:underline;text-decoration-color:var(--saffron);text-decoration-thickness:2px;text-underline-offset:8px}
 .pill{background:var(--teal);color:var(--on-teal)!important;padding:10px 18px;border-radius:999px;font-weight:600;font-variant-numeric:tabular-nums}
 
 /* hero */
@@ -79,6 +87,8 @@ h1 .w{display:inline-block}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:36px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--teal);font-family:var(--body);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
 .btn:hover{transform:translateY(-2px)}
+.btn:active,.pill:active,.pbtn:active{transform:scale(.96)}
+.pill,.pbtn{transition:transform .2s cubic-bezier(.22,1,.36,1),border-color .25s ease,background-color .25s ease}
 .btn.solid:hover{box-shadow:0 12px 28px -12px rgba(11,59,60,.7)}
 .btn.solid{background:var(--teal);color:var(--on-teal)}
 .btn.ghost{background:transparent;color:var(--ink)}
@@ -86,7 +96,7 @@ h1 .w{display:inline-block}
 .btn.sun:hover{box-shadow:0 10px 24px -10px rgba(244,166,34,.7)}
 .proof{display:flex;flex-wrap:wrap;gap:12px 36px;margin:0;padding:0;list-style:none}
 .proof li{display:flex;flex-direction:column}
-.proof b{font-family:var(--display);font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.proof b{font-family:var(--display);font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
 .proof span{font-size:14px;color:var(--muted)}
 
 /* search mock */
@@ -112,6 +122,31 @@ h1 .w{display:inline-block}
 .mq-group{display:flex;align-items:center;gap:28px;padding:0 28px 0 0;margin:0;list-style:none;font-family:var(--display);font-weight:700;font-size:clamp(22px,3vw,34px);letter-spacing:-.02em;white-space:nowrap}
 .mq-group li:not(.lead)::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--saffron);margin-left:28px;vertical-align:middle}
 .mq-group .lead{font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* benefits */
+.benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;margin:0;padding:0}
+.benefit{min-width:0;display:grid;gap:12px;align-content:start}
+.benefit .bi{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--link);box-shadow:inset 0 0 0 1px var(--line)}
+.benefit .bi .ic{width:24px;height:24px}
+.benefit h3{font-family:var(--display);font-size:20px;line-height:28px;font-weight:700;letter-spacing:-.01em;margin:4px 0 0}
+.benefit p{margin:0;color:var(--muted);font-size:16px;line-height:24px}
+
+/* tagline reveal */
+.tagline{padding-block:96px}
+.tagline p{font-family:var(--display);font-weight:700;font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-.03em;margin:0;max-width:880px;text-wrap:balance}
+.tagline .tw{display:inline}
+
+/* faq */
+.faq{border-top:1px solid var(--line);max-width:880px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-family:var(--display);font-weight:600;font-size:20px;line-height:28px;letter-spacing:-.01em;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{width:22px;height:22px;color:var(--link);transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.faq details[open] summary .ic{transform:rotate(180deg)}
+.faq summary:hover{color:var(--link)}
+.faq .fa{margin:0;padding:0 0 24px;color:var(--muted);max-width:68ch}
+.faq details[open] .fa{animation:faqIn .35s cubic-bezier(.22,1,.36,1)}
+@keyframes faqIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 /* sections */
 section{padding-block:88px}
@@ -207,7 +242,7 @@ footer{padding-bottom:48px;color:var(--muted);font-size:14px;display:flex;justif
 
 /* motion: hero elements start hidden only while the animation script is expected to run */
 .js-anim .bar,.js-anim .hero-grid>div>*,.js-anim .serp{opacity:0}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.pill,.pbtn,.skip,.faq summary .ic{transition:none}.faq details[open] .fa{animation:none}.btn:active,.pill:active,.pbtn:active{transform:none}}
 
 @media (max-width:980px){
   .hero-grid{grid-template-columns:minmax(0,1fr);gap:44px}
@@ -215,6 +250,7 @@ footer{padding-bottom:48px;color:var(--muted);font-size:14px;display:flex;justif
   .plan.feat{transform:none}
   .route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}.route-line,.route-fill{display:none}
   .terms{grid-template-columns:minmax(0,1fr);gap:28px}
+  .benefits{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
   .about{grid-template-columns:minmax(0,1fr);gap:32px}
 }
 @media (max-width:640px){
@@ -228,11 +264,15 @@ footer{padding-bottom:48px;color:var(--muted);font-size:14px;display:flex;justif
   .contact .rings{right:40px;top:40px}
   .logo .wm small{display:none}
   .marquee{padding-block:16px}
+  .benefits{grid-template-columns:minmax(0,1fr)}
+  .tagline{padding-block:64px}
+  .faq summary{font-size:18px}
 }
 </style>
 </head>
 <body>
 
+<a class="skip" href="#top">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="topbar">
   <div class="wrap bar">
@@ -251,7 +291,7 @@ footer{padding-bottom:48px;color:var(--muted);font-size:14px;display:flex;justif
       <a href="#compare">Compare</a>
       <a href="#process">Process</a>
       <a href="#about">About</a>
-      <a href="#terms">Terms</a>
+      <a href="#faq">FAQ</a>
       <a class="pill" href="tel:+919891958552">+91 98919 58552</a>
     </nav>
   </div>
@@ -265,10 +305,10 @@ footer{padding-bottom:48px;color:var(--muted);font-size:14px;display:flex;justif
         <div>
           <p class="kicker">Beacon Web Studio &middot; Websites that get found</p>
           <h1>Be the first name they <em>find.</em></h1>
-          <p class="sub">I build fast, search-optimised websites for businesses, so customers who search for what you sell land on you, and their enquiry reaches you on WhatsApp, phone or form.</p>
+          <p class="sub">I build fast websites that show up when customers search for what you sell. Their enquiry reaches you on WhatsApp, a call or a form.</p>
           <div class="cta">
-            <a class="btn solid" href="#packages">See packages</a>
-            <a class="btn ghost" href="https://wa.me/919891958552" target="_blank" rel="noopener">Message on WhatsApp</a>
+            <a class="btn solid" href="https://wa.me/919891958552" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m187.58 144.84l-32-16a8 8 0 0 0-8 .5l-14.69 9.8a40.55 40.55 0 0 1-16-16l9.8-14.69a8 8 0 0 0 .5-8l-16-32A8 8 0 0 0 104 64a40 40 0 0 0-40 40a88.1 88.1 0 0 0 88 88a40 40 0 0 0 40-40a8 8 0 0 0-4.42-7.16M152 176a72.08 72.08 0 0 1-72-72a24 24 0 0 1 19.29-23.54l11.48 23L101 118a8 8 0 0 0-.73 7.51a56.47 56.47 0 0 0 30.15 30.15A8 8 0 0 0 138 155l14.61-9.74l23 11.48A24 24 0 0 1 152 176M128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24m0 192a87.87 87.87 0 0 1-44.06-11.81a8 8 0 0 0-6.54-.67L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216"/></svg>Message on WhatsApp</a>
+            <a class="btn ghost" href="#packages">See packages<svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m221.66 133.66l-72 72a8 8 0 0 1-11.32-11.32L196.69 136H40a8 8 0 0 1 0-16h156.69l-58.35-58.34a8 8 0 0 1 11.32-11.32l72 72a8 8 0 0 1 0 11.32"/></svg></a>
           </div>
           <ul class="proof">
             <li><b data-count="5" data-suffix="+">5+</b><span>businesses with websites built</span></li>
@@ -320,6 +360,26 @@ footer{padding-bottom:48px;color:var(--muted);font-size:14px;display:flex;justif
       <li class="lead">Websites for</li><li>Schools</li><li>Clinics</li><li>Manufacturers</li><li>Coaching centres</li><li>Restaurants</li><li>Retail stores</li><li>Exporters</li><li>Real estate</li>
     </ul>
   </div>
+</div>
+
+<div class="wrap">
+  <section id="why">
+    <div class="head">
+      <p class="kicker">What you get</p>
+      <h2>A website that brings you enquiries.</h2>
+      <p>Most business websites look fine and bring in nothing. Each Beacon site is built to do four jobs.</p>
+    </div>
+    <ul class="benefits">
+      <li class="benefit"><span class="bi"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m229.66 218.34l-50.07-50.06a88.11 88.11 0 1 0-11.31 11.31l50.06 50.07a8 8 0 0 0 11.32-11.32M40 112a72 72 0 1 1 72 72a72.08 72.08 0 0 1-72-72"/></svg></span><h3>Shows up in search</h3><p>Pages are built around the words your customers actually type, like "packaging supplier in Okhla", not just your company name.</p></li>
+      <li class="benefit"><span class="bi"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M128 64a40 40 0 1 0 40 40a40 40 0 0 0-40-40m0 64a24 24 0 1 1 24-24a24 24 0 0 1-24 24m0-112a88.1 88.1 0 0 0-88 88c0 31.4 14.51 64.68 42 96.25a254.2 254.2 0 0 0 41.45 38.3a8 8 0 0 0 9.18 0a254.2 254.2 0 0 0 41.37-38.3c27.45-31.57 42-64.85 42-96.25a88.1 88.1 0 0 0-88-88m0 206c-16.53-13-72-60.75-72-118a72 72 0 0 1 144 0c0 57.23-55.47 105-72 118"/></svg></span><h3>Puts you on the map</h3><p>A complete Google Business Profile, so you appear on Google Maps with your hours, photos and reviews.</p></li>
+      <li class="benefit"><span class="bi"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="M176 16H80a24 24 0 0 0-24 24v176a24 24 0 0 0 24 24h96a24 24 0 0 0 24-24V40a24 24 0 0 0-24-24M72 64h112v128H72Zm8-32h96a8 8 0 0 1 8 8v8H72v-8a8 8 0 0 1 8-8m96 192H80a8 8 0 0 1-8-8v-8h112v8a8 8 0 0 1-8 8"/></svg></span><h3>Opens fast on a phone</h3><p>Every page is designed for phone screens first and kept light, so it loads quickly on mobile data.</p></li>
+      <li class="benefit"><span class="bi"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m187.58 144.84l-32-16a8 8 0 0 0-8 .5l-14.69 9.8a40.55 40.55 0 0 1-16-16l9.8-14.69a8 8 0 0 0 .5-8l-16-32A8 8 0 0 0 104 64a40 40 0 0 0-40 40a88.1 88.1 0 0 0 88 88a40 40 0 0 0 40-40a8 8 0 0 0-4.42-7.16M152 176a72.08 72.08 0 0 1-72-72a24 24 0 0 1 19.29-23.54l11.48 23L101 118a8 8 0 0 0-.73 7.51a56.47 56.47 0 0 0 30.15 30.15A8 8 0 0 0 138 155l14.61-9.74l23 11.48A24 24 0 0 1 152 176M128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24m0 192a87.87 87.87 0 0 1-44.06-11.81a8 8 0 0 0-6.54-.67L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216"/></svg></span><h3>Turns visits into enquiries</h3><p>WhatsApp, call and form buttons on every page, so an interested visitor can reach you in one tap.</p></li>
+    </ul>
+  </section>
+
+  <section class="tagline" aria-label="Why it matters" style="padding-top:0">
+    <p>Your customers are already searching for what you sell. Your business should be the one they find.</p>
+  </section>
 </div>
 
 <section class="band" id="packages">
@@ -481,7 +541,7 @@ footer{padding-bottom:48px;color:var(--muted);font-size:14px;display:flex;justif
         <p class="kicker">The person behind Beacon</p>
         <h2>Hi, I'm Utkarsh.</h2>
         <p>I'm a software developer and entrepreneur based in New Delhi. I hold a B.Tech in Information Technology from Manipal University Jaipur, and I have worked as a software developer on an ESG analytics platform.</p>
-        <p>Alongside client work I run two businesses. I founded Nooré Beauty, a direct-to-consumer skincare brand, and I work in my family's printing and packaging business, JSS The Print Zone, where I rebuilt the internal order-tracking system. Order-to-delivery time there came down from 14 days to 9.</p>
+        <p>Alongside client work I run two businesses. I founded Nooré Beauty, a D2C skincare brand, and I work in my family's printing and packaging business, JSS The Print Zone, where I rebuilt the internal order tracking system. Delivery time there came down from 14 days to 9.</p>
         <p>I build websites the same way I run my own businesses: they have to bring in enquiries, not just look good.</p>
         <ul class="chips">
           <li>New Delhi</li>
@@ -490,6 +550,22 @@ footer{padding-bottom:48px;color:var(--muted);font-size:14px;display:flex;justif
           <li>Founder, Nooré Beauty</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="head">
+      <p class="kicker">Questions</p>
+      <h2>Before you call.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>How long does a website take?<svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32"/></svg></summary><p class="fa">Starter takes 14 days, Growth 21 days and Premium 30 days. The clock starts once I have your logo, photographs and business details.</p></details>
+      <details><summary>Do you guarantee a first page ranking on Google?<svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32"/></svg></summary><p class="fa">No. Rankings depend on your competition and on Google itself, so anyone who promises a position is guessing. What you get is the work rankings depend on: keyword research, on page SEO, a fast site, local listings and a complete Google Business Profile.</p></details>
+      <details><summary>How do payments work?<svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32"/></svg></summary><p class="fa">50% to start and 50% before the website goes live. Prices are quoted before applicable taxes.</p></details>
+      <details><summary>Are the domain and hosting included?<svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32"/></svg></summary><p class="fa">Yes, for the first year. From the second year they renew at actual cost.</p></details>
+      <details><summary>What happens after launch?<svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32"/></svg></summary><p class="fa">Every package includes free support: 1 month on Starter, 3 months on Growth and 6 months on Premium. After that you can add Maintenance at &#8377;2,500 a month or SEO Growth at &#8377;10,000 a month.</p></details>
+      <details><summary>Do you handle social media or paid ads?<svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32"/></svg></summary><p class="fa">No. Beacon builds websites and Google search visibility. Social media management and paid advertising are not part of these packages.</p></details>
+      <details><summary>What do I need to send you?<svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m213.66 101.66l-80 80a8 8 0 0 1-11.32 0l-80-80a8 8 0 0 1 11.32-11.32L128 164.69l74.34-74.35a8 8 0 0 1 11.32 11.32"/></svg></summary><p class="fa">Your logo, photographs and business details such as services, address and timings. Copywriting beyond the pages in your package is quoted separately.</p></details>
     </div>
   </section>
 
@@ -518,8 +594,8 @@ footer{padding-bottom:48px;color:var(--muted);font-size:14px;display:flex;justif
     <p>Call or message to find out which package suits your business. A written proposal follows after a short discovery call.</p>
     <div class="num">+91 98919 58552</div>
     <div class="cta" style="margin:0">
-      <a class="btn sun" href="https://wa.me/919891958552" target="_blank" rel="noopener">Message on WhatsApp</a>
-      <a class="btn ghost" href="tel:+919891958552">Call Utkarsh</a>
+      <a class="btn sun" href="https://wa.me/919891958552" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m187.58 144.84l-32-16a8 8 0 0 0-8 .5l-14.69 9.8a40.55 40.55 0 0 1-16-16l9.8-14.69a8 8 0 0 0 .5-8l-16-32A8 8 0 0 0 104 64a40 40 0 0 0-40 40a88.1 88.1 0 0 0 88 88a40 40 0 0 0 40-40a8 8 0 0 0-4.42-7.16M152 176a72.08 72.08 0 0 1-72-72a24 24 0 0 1 19.29-23.54l11.48 23L101 118a8 8 0 0 0-.73 7.51a56.47 56.47 0 0 0 30.15 30.15A8 8 0 0 0 138 155l14.61-9.74l23 11.48A24 24 0 0 1 152 176M128 24a104 104 0 0 0-91.82 152.88l-11.35 34.05a16 16 0 0 0 20.24 20.24l34.05-11.35A104 104 0 1 0 128 24m0 192a87.87 87.87 0 0 1-44.06-11.81a8 8 0 0 0-6.54-.67L40 216l12.47-37.4a8 8 0 0 0-.66-6.54A88 88 0 1 1 128 216"/></svg>Message on WhatsApp</a>
+      <a class="btn ghost" href="tel:+919891958552"><svg class="ic" viewBox="0 0 256 256" aria-hidden="true"><path fill="currentColor" d="m222.37 158.46l-47.11-21.11l-.13-.06a16 16 0 0 0-15.17 1.4a8 8 0 0 0-.75.56L134.87 160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16 16 0 0 0 1.32-15.06v-.12L97.54 33.64a16 16 0 0 0-16.62-9.52A56.26 56.26 0 0 0 32 80c0 79.4 64.6 144 144 144a56.26 56.26 0 0 0 55.88-48.92a16 16 0 0 0-9.51-16.62M176 208A128.14 128.14 0 0 1 48 80a40.2 40.2 0 0 1 34.87-40a.6.6 0 0 0 0 .12l21 47l-20.67 24.74a6 6 0 0 0-.57.77a16 16 0 0 0-1 15.7c9.06 18.53 27.73 37.06 46.46 46.11a16 16 0 0 0 15.75-1.14a8 8 0 0 0 .74-.56L168.89 152l47 21.05h.11A40.21 40.21 0 0 1 176 208"/></svg>Call Utkarsh</a>
     </div>
   </div>
 
@@ -748,6 +824,25 @@ footer{padding-bottom:48px;color:var(--muted);font-size:14px;display:flex;justif
     reveal(Array.prototype.slice.call($('.about > div:last-child').children).filter(function(el){return notH2(el)&&el.tagName!=='UL'}),{stagger:.07},'.about');
     reveal('.chips li',{y:10,scale:.85,stagger:.06,duration:.5,ease:'back.out(2)'},'.chips');
     reveal('.terms li',{y:16,stagger:.06,duration:.5},'.terms ul');
+    reveal('.benefit',{y:32,stagger:.1,duration:.7,ease:'expo.out'},'.benefits');
+    reveal('.faq details',{y:16,stagger:.05,duration:.5},'.faq');
+
+    /* tagline: each word lights up as it crosses the middle of the screen */
+    var tp=$('.tagline p');
+    if(tp){
+      var words=tp.textContent.trim().split(/\s+/);
+      tp.innerHTML=words.map(function(w){return '<span class="tw">'+w+'</span>'}).join(' ');
+      var tws=$$('.tw',tp);
+      g.set(tws,{opacity:.28});
+      g.to(tws,{opacity:1,stagger:1,ease:'none',scrollTrigger:{trigger:tp,start:'top 78%',end:'bottom 42%',scrub:.4}});
+    }
+
+    /* nav: mark the section in view */
+    $$('.bar nav a[href^="#"]').forEach(function(a){
+      var sec=$(a.getAttribute('href'));
+      if(!sec) return;
+      ST.create({trigger:sec,start:'top 45%',end:'bottom 45%',onToggle:function(s){a.classList.toggle('active',s.isActive)}});
+    });
 
     /* contact: the panel opens up, the number rolls in, the beacon pulses */
     var contact=$('.contact'), rad=getComputedStyle(contact).borderTopLeftRadius||'32px';
