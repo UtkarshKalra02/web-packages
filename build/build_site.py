@@ -322,14 +322,14 @@ W_FAQ = [
   ('How long does a website take?', 'Starter takes 14 days, Growth 21 days and Premium 30 days. The clock starts once I have your logo, photographs and business details.'),
   ('Is a first page ranking guaranteed for my website?', 'No. Rankings depend on your competition and on Google, so anyone who promises a position is guessing. You get the work rankings depend on: keyword research, on page SEO, a fast site, local listings and a complete Google Business Profile.'),
   ('How is a website project paid for?', '50% to start and 50% before the website goes live. Prices are quoted before applicable taxes.'),
-  ('Does the website price include domain and hosting?', 'Yes, for the first year. From the second year they renew at actual cost.'),
+  ('Does the website price include domain and hosting?', 'Hosting is included for the first year and renews at actual cost from the second year. The domain is separate: you pay for it yourself, in the first year and at each renewal.'),
   ('What support comes after the website launches?', 'Free support for 1 month on Starter, 3 months on Growth and 6 months on Premium. After that you can add Maintenance or SEO Growth.'),
   ('Does Beacon handle social media or paid ads?', 'No. Beacon builds websites and Google search visibility. For missed calls there is a separate <a class="link" href="ai-receptionist.html">AI receptionist</a>.'),
   ('What do you need from me for the website?', 'Your logo, photographs and business details such as services, address and timings. Copywriting beyond the pages in your package is quoted separately.'),
 ]
 def pkg_link(name): return wa(f"Hi Utkarsh, I'd like to talk about the {name} website package.")
 web = head('Beacon Web Studio: website packages for Delhi businesses',
-           'Three fixed website packages from ₹21,000, with domain, hosting, keyword research and Google Business Profile setup. Delivery in 14 to 30 days.',
+           'Three fixed website packages from ₹21,000, with first year hosting, keyword research and Google Business Profile setup. Delivery in 14 to 30 days.',
            'websites.html')
 web = web.replace('</head>', faq_ld(W_FAQ) + '</head>')
 web += nav('websites.html', 'Book a discovery call', CALL_LINK)
@@ -338,7 +338,7 @@ web += f'''<main id="top">
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <h1 id="hero-h">Website packages for Delhi businesses</h1>
-        <p class="hero__lead">Fixed prices from ₹21,000, with the domain and hosting for the first year, keyword research and a Google Business Profile in every package. Delivered in 14 to 30 days.</p>
+        <p class="hero__lead">Fixed prices from ₹21,000, with hosting for the first year, keyword research and a Google Business Profile in every package. The domain is paid for separately. Delivered in 14 to 30 days.</p>
         <div class="btn-row"><a class="btn btn--primary" href="{CALL_LINK}" target="_blank" rel="noopener">Book a discovery call{ARROW}</a><a class="btn btn--secondary" href="#packages">Compare the packages</a></div>
       </div>
       <div class="hero__media hero__media--ui stage build span-6 start-7" data-ui data-build aria-label="A bakery website on a phone, with Call and WhatsApp buttons and an enquiry form, and a new enquiry arriving on WhatsApp">
@@ -684,7 +684,8 @@ tm += f'''<main id="top">
         </div>
         <dl class="hero__facts hero__facts--col span-6 start-7">
           <div><dt>Payment</dt><dd>50% to start, 50% before launch</dd></div>
-          <div><dt>Domain and hosting</dt><dd>First year included</dd></div>
+          <div><dt>Hosting</dt><dd>First year included</dd></div>
+          <div><dt>Domain</dt><dd>Paid by you</dd></div>
           <div><dt>Delivery</dt><dd>14 to 30 days</dd></div>
           <div><dt>Free support</dt><dd>1 to 6 months</dd></div>
         </dl>
@@ -699,7 +700,8 @@ tm += f'''<main id="top">
         <ul class="rows span-6 start-7">
           <li><span class="rows__name">Payment</span><p>50% in advance and 50% before the website goes live. Prices are quoted before applicable taxes.</p></li>
           <li><span class="rows__name">Content</span><p>You provide the logo, photographs and business details. Delivery timelines start when these arrive.</p></li>
-          <li><span class="rows__name">Domain and hosting</span><p>Included for the first year, renewed at actual cost from the second year.</p></li>
+          <li><span class="rows__name">Hosting</span><p>Included for the first year, renewed at actual cost from the second year.</p></li>
+          <li><span class="rows__name">Domain</span><p>Not included in the package price. You pay for the domain yourself, in the first year and at each renewal.</p></li>
           <li><span class="rows__name">Quoted separately</span><p>Paid advertising, professional photography and copywriting beyond the listed pages.</p></li>
           <li><span class="rows__name">Search results</span><p>Rankings depend on competition and on Google, so specific rankings or lead numbers are not guaranteed.</p></li>
           <li><span class="rows__name">Backlinks</span><p>Built through directory listings and outreach to real sites. Paid link schemes are not used: they breach Google’s spam policies.</p></li>
